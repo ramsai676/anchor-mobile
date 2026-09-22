@@ -228,7 +228,7 @@ private fun FindingCard(finding: Finding, onClick: () -> Unit) {
 
             Spacer(Modifier.height(10.dp))
             Text(
-                "Cited to ${finding.clauseLabel}  ›",
+                "Cited to ${finding.clauseNumber?.let { "clause $it" } ?: finding.clauseLabel}  ›",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Medium
@@ -250,10 +250,13 @@ fun ClauseScreen(clause: Clause, finding: Finding, onBack: () -> Unit) {
         Spacer(Modifier.height(32.dp))
         TextButton(onClick = onBack, contentPadding = PaddingValues(0.dp)) { Text("← Back to findings") }
         Spacer(Modifier.height(8.dp))
-        Text(clause.label, style = MaterialTheme.typography.headlineMedium)
+        Text(
+            clause.number?.let { "Clause $it" } ?: clause.title,
+            style = MaterialTheme.typography.headlineMedium
+        )
         Spacer(Modifier.height(4.dp))
         Text(
-            "Clause ${clause.index + 1} of the document, as written.",
+            "The clause as written, with the words that triggered the finding marked.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
