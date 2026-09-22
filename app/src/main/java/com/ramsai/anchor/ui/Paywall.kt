@@ -69,7 +69,7 @@ fun PaywallScreen(
                         onClick = { onBuy(pkg) },
                         modifier = Modifier.fillMaxWidth().height(52.dp)
                     ) {
-                        Text("$title  —  $price")
+                        Text("$title  ·  $price")
                     }
                     Spacer(Modifier.height(10.dp))
                 }
