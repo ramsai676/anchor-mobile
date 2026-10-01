@@ -8,3 +8,7 @@ captures/
 .cxx/
 *.apk
 *.aab
+node_modules/
+.next/
+.netlify/
+__pycache__/
